@@ -733,11 +733,7 @@ function createTimeWindow(canvas, onChange) {
     if(selected.has('SAEZ_ZUCMAN'))notes.push('DINA covers synthetic adults aged 20+ in 1970–2019. Capital and total income include fiscal capital gains.');
     notes.push('Dates follow each series’ reference period or wealth valuation year; survey waves are identified in tooltips.');
     $('time-chart').dataset.observationYears=JSON.stringify(datasets.map(dataset=>({survey:dataset.survey,variable:dataset.variable,points:dataset.data.filter(point=>FINITE(point.y)).map(point=>({wave:point.wave,year:point.x}))})));
-    const noteText = document.createElement('span');
-    noteText.setAttribute('data-nosnippet', '');
-    noteText.textContent = notes.join(' ');
-    $('time-note').replaceChildren(noteText);
-    const displayedSurveys=new Set(datasets.map(dataset=>dataset.survey));$('time-chart').setAttribute('aria-label',yTitle+' over time in '+[...displayedSurveys].join(' and '));
+    const displayedSurveys=new Set(datasets.map(dataset=>dataset.survey));$('time-note').textContent=notes.join(' ');$('time-chart').setAttribute('aria-label',yTitle+' over time in '+[...displayedSurveys].join(' and '));
     const legend=$('time-survey-key');if(legend){legend.replaceChildren();[...displayedSurveys].forEach(survey=>{const item=document.createElement('span'),mark=document.createElement('i'),name=document.createElement('span'),help=document.createElement('span'),description=surveyTooltip(survey);item.className='plot-legend-item';item.setAttribute('aria-label',surveyName(survey)+'. '+description);mark.className='survey-symbol survey-symbol-'+survey.toLowerCase();mark.setAttribute('aria-hidden','true');name.textContent=surveyName(survey);help.className='help-marker hover-help';help.textContent='?';help.tabIndex=0;help.dataset.tooltip=description;help.setAttribute('aria-label','About '+surveyName(survey));item.append(mark,name,help);legend.append(item);});}
     if(!datasets.length){announce('No comparable series selected.');return;}
     const yBounds = isParetoMetric(s.metric) ? timeParetoBounds(datasets) : {};
