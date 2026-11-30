@@ -39,11 +39,19 @@ if not args.standalone:
 css='\n'.join(read(n) for n in ['shared.css','international.css','data-correspondence.css','mobile.css'])
 vendor='/* Chart.js 4.4.1\n'+(ROOT/'vendor/Chart-LICENSE.txt').read_text()+'\n*/\n'+(ROOT/'vendor/chart.umd.min.js').read_text()
 image_sources="data: blob:" if args.standalone else "'self' data: blob:"
+connect_sources = "'none'" if args.standalone else "'self'"
 script_sources = "'unsafe-inline'"
 google_tag = ''
 canonical_link = ''
 if not args.standalone:
-    script_sources += ' https://www.googletagmanager.com'
+    tag_manager_origin = 'https://www.googletagmanager.com'
+    analytics_origins = (
+        f'{tag_manager_origin} https://*.google-analytics.com '
+        'https://analytics.google.com https://*.analytics.google.com'
+    )
+    script_sources += f' {tag_manager_origin}'
+    image_sources += f' {analytics_origins}'
+    connect_sources += f' {analytics_origins}'
     canonical_link = '\n<link rel="canonical" href="https://uppertaildata.com/">'
     google_tag = """
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5847RFSV"></script>
@@ -52,7 +60,11 @@ if not args.standalone:
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>"""
-csp="default-src 'none'; script-src "+script_sources+"; style-src 'unsafe-inline'; img-src "+image_sources+"; connect-src "+("'none'" if args.standalone else "'self'")+"; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+csp = (
+    f"default-src 'none'; script-src {script_sources}; style-src 'unsafe-inline'; "
+    f"img-src {image_sources}; connect-src {connect_sources}; "
+    "font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+)
 page_head = '<head>\n<meta http-equiv="Content-Security-Policy" content="' + csp + '">' + canonical_link + google_tag
 dest=ROOT/'standalone' if args.standalone else ROOT;dest.mkdir(exist_ok=True)
 if args.standalone:
