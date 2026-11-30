@@ -41,8 +41,10 @@ vendor='/* Chart.js 4.4.1\n'+(ROOT/'vendor/Chart-LICENSE.txt').read_text()+'\n*/
 image_sources="data: blob:" if args.standalone else "'self' data: blob:"
 script_sources = "'unsafe-inline'"
 google_tag = ''
+canonical_link = ''
 if not args.standalone:
     script_sources += ' https://www.googletagmanager.com'
+    canonical_link = '\n<link rel="canonical" href="https://uppertaildata.com/">'
     google_tag = """
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5847RFSV"></script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W7NHTT8Z"></script>
@@ -52,7 +54,7 @@ if not args.standalone:
   gtag('js', new Date());
 </script>"""
 csp="default-src 'none'; script-src "+script_sources+"; style-src 'unsafe-inline'; img-src "+image_sources+"; connect-src "+("'none'" if args.standalone else "'self'")+"; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
-page_head = '<head>\n<meta http-equiv="Content-Security-Policy" content="' + csp + '">' + google_tag
+page_head = '<head>\n<meta http-equiv="Content-Security-Policy" content="' + csp + '">' + canonical_link + google_tag
 dest=ROOT/'standalone' if args.standalone else ROOT;dest.mkdir(exist_ok=True)
 if args.standalone:
     favicon_type='image/svg+xml'
