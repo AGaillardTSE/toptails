@@ -1,68 +1,35 @@
-<nav class="secondary-nav cc-subnav" aria-label="Replication views">
-  <div class="secondary-nav-inner" id="replication-tabs" role="tablist" aria-label="Replication views">
-    <button class="secondary-tab" type="button" role="tab" id="tab-replication-package" aria-controls="replication-package" aria-selected="true">Replication package</button>
-    <button class="secondary-tab" type="button" role="tab" id="tab-replication-changelog" aria-controls="replication-changelog" aria-selected="false" tabindex="-1">Changelog</button>
-  </div>
-</nav>
-<section class="other-card" id="replication-package" role="tabpanel" aria-labelledby="tab-replication-package" tabindex="0">
-  <header class="other-card-heading">
-    <div>
-      <h2>Replication package</h2>
-      <p>Data are currently available upon request.</p>
-    </div>
-  </header>
-</section>
-<section class="other-card" id="replication-changelog" role="tabpanel" aria-labelledby="tab-replication-changelog" tabindex="0" hidden>
-  <header class="other-card-heading"><h2>Changelog</h2></header>
-  <ol class="changelog-list" role="list">
-    <li>
-      <time datetime="2026-12-01">December 1, 2026</time>
+<div class="replication-grid">
+  <section class="other-card" id="replication-package" aria-labelledby="replication-package-title">
+    <header class="other-card-heading">
       <div>
-        <h3>Changelog added</h3>
-        <p>Updates to estimates, methods, and the explorer now appear under Replication.</p>
+        <h2 id="replication-package-title">Replication package</h2>
+        <p>Data are currently available upon request.</p>
       </div>
-    </li>
-    <li>
-      <time datetime="2026-11-24">November 24, 2026</time>
-      <div>
-        <h3>Survey adjustment assumptions</h3>
-        <p>Clarified when income and wealth benchmarks can be used to correct survey representation and what the resulting weights assume about households within each bin.</p>
-      </div>
-    </li>
-    <li>
-      <time datetime="2026-11-23">November 23, 2026</time>
-      <div>
-        <h3>PSID weighting options</h3>
-        <p>Added DINA income and SCF broad income as alternative weighting benchmarks. U.S. quantile comparisons now include both endpoints of the 20-year window.</p>
-      </div>
-    </li>
-    <li>
-      <time datetime="2026-11-22">November 22, 2026</time>
-      <div>
+    </header>
+  </section>
+  <section class="other-card" id="replication-changelog" aria-labelledby="replication-changelog-title">
+    <header class="other-card-heading"><h2 id="replication-changelog-title">Changelog</h2></header>
+    <ol class="changelog-list" role="list">
+      <li>
+        <time datetime="2026-11-23">November 23, 2026</time>
+        <h3>New benchmarks for PSID reweighting</h3>
+        <p>Added DINA income and SCF broad income as alternatives to the baseline SCF income benchmark.</p>
+      </li>
+      <li>
+        <time datetime="2026-11-22">November 22, 2026</time>
         <h3>Theoretical implications</h3>
-        <p>Added a section explaining what ratios of Pareto coefficients identify. It compares the homothetic benchmark and full model with the data at KS-selected cutoffs, P95, and P98.</p>
-      </div>
-    </li>
-    <li>
-      <time datetime="2026-11-21">November 21, 2026</time>
-      <div>
-        <h3>Pareto estimation illustration</h3>
-        <p>Expanded the simulation to show how the estimated Pareto coefficient changes with the cutoff and where it levels off relative to the true coefficient.</p>
-      </div>
-    </li>
-    <li>
-      <time datetime="2026-11-19">November 19, 2026</time>
-      <div>
-        <h3>Cross-country and U.S. quantile comparisons</h3>
-        <p>Added Eurostat Household Budget Survey estimates and new indicator and cutoff filters to the cross-country summary. U.S. quantile plots can show raw and adjusted estimates side by side.</p>
-      </div>
-    </li>
-    <li>
-      <time datetime="2026-11-16">November 16, 2026</time>
-      <div>
+        <p>Added the identification results from ratios of Pareto coefficients and compared the homothetic benchmark and full model with the data.</p>
+      </li>
+      <li>
+        <time datetime="2026-11-19">November 19, 2026</time>
+        <h3>European consumption estimates</h3>
+        <p>Added Eurostat Household Budget Survey estimates to the cross-country comparison.</p>
+      </li>
+      <li>
+        <time datetime="2026-11-16">November 16, 2026</time>
         <h3>CEX and Saez–Zucman estimates</h3>
         <p>Updated the CEX representation correction to use SCF housing values, made top-coded CEX income estimates optional, and added Saez–Zucman total-income estimates.</p>
-      </div>
-    </li>
-  </ol>
-</section>
+      </li>
+    </ol>
+  </section>
+</div>

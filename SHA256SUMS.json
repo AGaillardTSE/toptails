@@ -533,12 +533,12 @@
   "data/tail_curves_SAEZ_ZUCMAN.70d658385212f245.part01.bin": "91ebe28adbb5e2df0d5c8ced28b1b494b9c2695768055f991b0aa2eee6408b53",
   "data/tail_curves_SAEZ_ZUCMAN.70d658385212f245.part02.bin": "ab7cb11fc2e1082a7ba76f233b9841e7ef1d1e9b3f663e1e86a17921a40bca60",
   "data/tail_curves_SAEZ_ZUCMAN.d922db0fa3db641e.part01.bin": "d922db0fa3db641e9202e504e15b4fd89912d65ef97217f48cc937b09744e10c",
-  "data_manifest.json": "8cd0e8e7fcb55cf4341834b8f41b15244ba6fab57a7cf95ed583b97af6e7e219",
-  "index.html": "8a6c40e19df0b275f492e76fec48dd468f4486d4eafb826768fcb996b8dad031",
-  "inequality.html": "f5a3d3919ce3e6cb6034461497a7de74a6610daa3f5c22c21c485e446579a5c1",
-  "inequality_observatory.html": "8a6c40e19df0b275f492e76fec48dd468f4486d4eafb826768fcb996b8dad031",
+  "data_manifest.json": "576a73cce4cb9df5b87e2c4e4b51d9b865d6ae55bcd96568fd061d5d7aad5a9c",
+  "index.html": "18876e8aafa10f654fa0ab12be5603a7d7762dd65660f3da9c6c09ae2b487afa",
+  "inequality.html": "cd09276a66defec7fb1d227068b539f8353c3ed0da9f84987276971d95bd712b",
+  "inequality_observatory.html": "18876e8aafa10f654fa0ab12be5603a7d7762dd65660f3da9c6c09ae2b487afa",
   "src/adjustments.js": "799381d30791fa55afd994a0a9253edfb1ad31995275cea7dfb26878d2aff29d",
-  "src/app.js": "4a0a4370af5b75342275abae20285e6ec4bdb04e7f308746a8631e027413ec6d",
+  "src/app.js": "a159e1e3c6e50e05c97bcc59dd3398237e6be24c386da4ba061c889eb8253157",
   "src/budget-definitions.js": "2ce0db4a2b15d455b701dc7809055cd805ade647ecfce5bb6ed3ac0aec17fbd1",
   "src/citation.js": "cf9c88af777cdf60b928693f07e27749374a3e36d8d807c6a627d06637165f11",
   "src/data-and-correspondence.js": "38a695ee06bd814cf9416c4294faec0e826d8b5e777ce981bf00f29649bc10db",
@@ -554,7 +554,7 @@
   "src/quantile-comparison.js": "0b9640c14315a46aa7f9fe85f3a8bae4ce38268b4023660243e3815ef38e3242",
   "src/reference-points.js": "746eba78b0225a68c8b8f07f71b75c0fc57ca3337116ca5c5e1d6eb19ecf848e",
   "src/series-years.js": "b9b444cc1c141f484f3744b67b0a6a8d4ea7604f025203911cb6ab798fa0d518",
-  "src/shared.css": "9746b268060a789681fb0df6ca15966c6be71efedb3d04e1e988cfbff90c390f",
+  "src/shared.css": "01890b878e78465d060f4d016fa0567dc4aaa4021355046c68a591b8c1ee711b",
   "src/source-data.js": "18a38f628b4f5893dc77f6ebf84c475e5f31e78ecf82e08b38b50b425c7eef0a",
   "src/sources-ui.js": "b5028c7130feae581f909eb233ba20d85d4ceead071133f23d050b34d56da1a0",
   "src/threshold-profiles.js": "91ab6226d465c348f84ec75be6adba05e83540bdc1895870e068a3d6180f3df1",
@@ -640,5 +640,5 @@
   "data/tail_curves_PSID.ed26c41795bcd003.part03.bin": "af92d5ffab67fcc92da250b664df0c64cd56bb57a6f32e5cd7f0ae79eedb8cf7",
   "data/tail_curves_PSID.ed26c41795bcd003.part04.bin": "a19a31ea4262ffba251763de0230425f0fe5f3b24773512fb14a9b5e92de8ba1",
   "data/tail_curves_PSID.ed26c41795bcd003.part05.bin": "1a5a29a75a0c277797c32812de6b4d5983557866b3710aceb14b63a59ae3e9c7",
-  "src/replication.html": "da6329712b8959e9f159a82397c2d818b374e032a510c16385db92c47e890662"
+  "src/replication.html": "28a168f8ddaddc3742ed0ce15bb89bf691bfdc3aa0e0d225ecb8fe4710e2b67b"
 }

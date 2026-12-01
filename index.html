@@ -189,14 +189,15 @@
 @media(max-width:900px){.paper-composition .adjustment-distribution-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.paper-composition .adjustment-distribution-controls{grid-template-columns:1fr}}
 .secondary-nav .secondary-tab,.secondary-nav .dc-nav-group-label{font-size:14px}
+.replication-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:22px;align-items:start}
 .changelog-list{list-style:none;margin:0;padding:0 28px 8px}
-.changelog-list li{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:6px 20px;padding:16px 0;border-top:1px solid #e2ded7}
-.changelog-list time{color:#646d79;font-size:13px;font-variant-numeric:tabular-nums}
+.changelog-list li{padding:16px 0;border-top:1px solid #e2ded7}
+.changelog-list time{display:block;margin-bottom:4px;color:#646d79;font-size:13px;font-variant-numeric:tabular-nums}
 .changelog-list h3{font:normal 19px/1.3 Georgia,serif;color:#19263b;margin:0 0 4px}
 .changelog-list p{font-size:14px;line-height:1.6;max-width:72ch;margin:0}
 @media(max-width:760px){
+  .replication-grid{grid-template-columns:1fr;gap:16px}
   .changelog-list{padding:0 18px 8px}
-  .changelog-list li{grid-template-columns:1fr}
 }
 .plot-subtitle,.chart-subtitle,.method-heading p,.other-card-heading p,.results-heading p,.adjustments-heading p,.adjustment-figure-results .adjustment-results-header p,.adjustment-distribution-results .adjustment-results-header p{font-size:14px;line-height:1.7}
 
@@ -1718,74 +1719,41 @@ select:not([multiple]) option:disabled{color:#939ba9!important}
 </article>
 </section>
 <section id="panel-repository" class="tab-panel" role="tabpanel" aria-labelledby="tab-repository" hidden>
-<nav class="secondary-nav cc-subnav" aria-label="Replication views">
-  <div class="secondary-nav-inner" id="replication-tabs" role="tablist" aria-label="Replication views">
-    <button class="secondary-tab" type="button" role="tab" id="tab-replication-package" aria-controls="replication-package" aria-selected="true">Replication package</button>
-    <button class="secondary-tab" type="button" role="tab" id="tab-replication-changelog" aria-controls="replication-changelog" aria-selected="false" tabindex="-1">Changelog</button>
-  </div>
-</nav>
-<section class="other-card" id="replication-package" role="tabpanel" aria-labelledby="tab-replication-package" tabindex="0">
-  <header class="other-card-heading">
-    <div>
-      <h2>Replication package</h2>
-      <p>Data are currently available upon request.</p>
-    </div>
-  </header>
-</section>
-<section class="other-card" id="replication-changelog" role="tabpanel" aria-labelledby="tab-replication-changelog" tabindex="0" hidden>
-  <header class="other-card-heading"><h2>Changelog</h2></header>
-  <ol class="changelog-list" role="list">
-    <li>
-      <time datetime="2026-12-01">December 1, 2026</time>
+<div class="replication-grid">
+  <section class="other-card" id="replication-package" aria-labelledby="replication-package-title">
+    <header class="other-card-heading">
       <div>
-        <h3>Changelog added</h3>
-        <p>Updates to estimates, methods, and the explorer now appear under Replication.</p>
+        <h2 id="replication-package-title">Replication package</h2>
+        <p>Data are currently available upon request.</p>
       </div>
-    </li>
-    <li>
-      <time datetime="2026-11-24">November 24, 2026</time>
-      <div>
-        <h3>Survey adjustment assumptions</h3>
-        <p>Clarified when income and wealth benchmarks can be used to correct survey representation and what the resulting weights assume about households within each bin.</p>
-      </div>
-    </li>
-    <li>
-      <time datetime="2026-11-23">November 23, 2026</time>
-      <div>
-        <h3>PSID weighting options</h3>
-        <p>Added DINA income and SCF broad income as alternative weighting benchmarks. U.S. quantile comparisons now include both endpoints of the 20-year window.</p>
-      </div>
-    </li>
-    <li>
-      <time datetime="2026-11-22">November 22, 2026</time>
-      <div>
+    </header>
+  </section>
+  <section class="other-card" id="replication-changelog" aria-labelledby="replication-changelog-title">
+    <header class="other-card-heading"><h2 id="replication-changelog-title">Changelog</h2></header>
+    <ol class="changelog-list" role="list">
+      <li>
+        <time datetime="2026-11-23">November 23, 2026</time>
+        <h3>New benchmarks for PSID reweighting</h3>
+        <p>Added DINA income and SCF broad income as alternatives to the baseline SCF income benchmark.</p>
+      </li>
+      <li>
+        <time datetime="2026-11-22">November 22, 2026</time>
         <h3>Theoretical implications</h3>
-        <p>Added a section explaining what ratios of Pareto coefficients identify. It compares the homothetic benchmark and full model with the data at KS-selected cutoffs, P95, and P98.</p>
-      </div>
-    </li>
-    <li>
-      <time datetime="2026-11-21">November 21, 2026</time>
-      <div>
-        <h3>Pareto estimation illustration</h3>
-        <p>Expanded the simulation to show how the estimated Pareto coefficient changes with the cutoff and where it levels off relative to the true coefficient.</p>
-      </div>
-    </li>
-    <li>
-      <time datetime="2026-11-19">November 19, 2026</time>
-      <div>
-        <h3>Cross-country and U.S. quantile comparisons</h3>
-        <p>Added Eurostat Household Budget Survey estimates and new indicator and cutoff filters to the cross-country summary. U.S. quantile plots can show raw and adjusted estimates side by side.</p>
-      </div>
-    </li>
-    <li>
-      <time datetime="2026-11-16">November 16, 2026</time>
-      <div>
+        <p>Added the identification results from ratios of Pareto coefficients and compared the homothetic benchmark and full model with the data.</p>
+      </li>
+      <li>
+        <time datetime="2026-11-19">November 19, 2026</time>
+        <h3>European consumption estimates</h3>
+        <p>Added Eurostat Household Budget Survey estimates to the cross-country comparison.</p>
+      </li>
+      <li>
+        <time datetime="2026-11-16">November 16, 2026</time>
         <h3>CEX and Saez–Zucman estimates</h3>
         <p>Updated the CEX representation correction to use SCF housing values, made top-coded CEX income estimates optional, and added Saez–Zucman total-income estimates.</p>
-      </div>
-    </li>
-  </ol>
-</section>
+      </li>
+    </ol>
+  </section>
+</div>
 </section>
 <section id="panel-definitions" class="tab-panel" role="tabpanel" aria-labelledby="tab-definitions" hidden>
 <div id="definitions-content" class="definitions-box"></div>
@@ -5603,10 +5571,7 @@ function createTimeWindow(canvas, onChange) {
   function tab(name,countryView=null) {
     requestedCountryView=name==='other'?countryView:null;
     const us=['inequality','quantiles','results','loglog','eyeballing'].includes(name);if(us)lastUSTab=name;s.tab=name;
-    const skipTarget = name === 'repository'
-      ? replicationTabs.find(button => button.getAttribute('aria-selected') === 'true').getAttribute('aria-controls')
-      : 'panel-' + name;
-    document.querySelector('.skip-link')?.setAttribute('href', '#' + skipTarget);
+    document.querySelector('.skip-link')?.setAttribute('href','#panel-'+name);
     $('us-secondary-nav').hidden=!us;$('live-announcement').hidden=name!=='inequality';if(name!=='inequality')$('live-announcement').textContent='';
     const housingControl=document.querySelector('.global-housing-control'),housingNav=us?$('us-secondary-nav')?.querySelector('.secondary-nav-inner'):name==='other'?$('cc-secondary-nav')?.querySelector('.secondary-nav-inner'):name==='adjustments'?$('dc-adjustments-nav-inner'):null;
     if(housingControl){housingControl.hidden=!housingNav;if(housingNav)housingNav.append(housingControl);}
@@ -5620,39 +5585,13 @@ function createTimeWindow(canvas, onChange) {
   document.querySelectorAll('#primary-nav [data-section]').forEach(button=>{
     button.addEventListener('click',()=>tab(button.dataset.section==='us'?lastUSTab:button.dataset.section));button.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const all=[...document.querySelectorAll('#primary-nav [data-section]')];let index=all.indexOf(button);if(event.key==='Home')index=0;else if(event.key==='End')index=all.length-1;else index=(index+(event.key==='ArrowRight'?1:-1)+all.length)%all.length;all[index].focus();tab(all[index].dataset.section==='us'?lastUSTab:all[index].dataset.section);});
   });
-  const replicationTabs = [...$('replication-tabs').querySelectorAll('[role="tab"]')];
-  function selectReplicationTab(selected) {
-    for (const button of replicationTabs) {
-      const active = button === selected;
-      button.setAttribute('aria-selected', String(active));
-      button.tabIndex = active ? 0 : -1;
-      $(button.getAttribute('aria-controls')).hidden = !active;
-    }
-    document.querySelector('.skip-link')?.setAttribute('href', '#' + selected.getAttribute('aria-controls'));
-    return selected;
-  }
-  replicationTabs.forEach((button, index) => {
-    button.addEventListener('click', () => selectReplicationTab(button));
-    button.addEventListener('keydown', event => {
-      let next;
-      switch (event.key) {
-        case 'ArrowLeft': next = (index + replicationTabs.length - 1) % replicationTabs.length; break;
-        case 'ArrowRight': next = (index + 1) % replicationTabs.length; break;
-        case 'Home': next = 0; break;
-        case 'End': next = replicationTabs.length - 1; break;
-        default: return;
-      }
-      event.preventDefault();
-      selectReplicationTab(replicationTabs[next]).focus();
-    });
-  });
   function openViewLink(hash) {
     if(hash==='#panel-inequality'){tab('inequality');return $('tab-inequality');}
     if(hash==='#panel-quantiles'){tab('quantiles');return $('tab-quantiles');}
     if(hash==='#cc-quantiles'){tab('other','quantiles');return $('tab-other');}
     if (hash === '#panel-repository' || hash === '#replication-package' || hash === '#replication-changelog') {
       tab('repository');
-      return selectReplicationTab(hash === '#replication-changelog' ? $('tab-replication-changelog') : $('tab-replication-package'));
+      return $('tab-repository');
     }
     return null;
   }

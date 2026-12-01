@@ -545,10 +545,7 @@ function createTimeWindow(canvas, onChange) {
   function tab(name,countryView=null) {
     requestedCountryView=name==='other'?countryView:null;
     const us=['inequality','quantiles','results','loglog','eyeballing'].includes(name);if(us)lastUSTab=name;s.tab=name;
-    const skipTarget = name === 'repository'
-      ? replicationTabs.find(button => button.getAttribute('aria-selected') === 'true').getAttribute('aria-controls')
-      : 'panel-' + name;
-    document.querySelector('.skip-link')?.setAttribute('href', '#' + skipTarget);
+    document.querySelector('.skip-link')?.setAttribute('href','#panel-'+name);
     $('us-secondary-nav').hidden=!us;$('live-announcement').hidden=name!=='inequality';if(name!=='inequality')$('live-announcement').textContent='';
     const housingControl=document.querySelector('.global-housing-control'),housingNav=us?$('us-secondary-nav')?.querySelector('.secondary-nav-inner'):name==='other'?$('cc-secondary-nav')?.querySelector('.secondary-nav-inner'):name==='adjustments'?$('dc-adjustments-nav-inner'):null;
     if(housingControl){housingControl.hidden=!housingNav;if(housingNav)housingNav.append(housingControl);}
@@ -562,39 +559,13 @@ function createTimeWindow(canvas, onChange) {
   document.querySelectorAll('#primary-nav [data-section]').forEach(button=>{
     button.addEventListener('click',()=>tab(button.dataset.section==='us'?lastUSTab:button.dataset.section));button.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const all=[...document.querySelectorAll('#primary-nav [data-section]')];let index=all.indexOf(button);if(event.key==='Home')index=0;else if(event.key==='End')index=all.length-1;else index=(index+(event.key==='ArrowRight'?1:-1)+all.length)%all.length;all[index].focus();tab(all[index].dataset.section==='us'?lastUSTab:all[index].dataset.section);});
   });
-  const replicationTabs = [...$('replication-tabs').querySelectorAll('[role="tab"]')];
-  function selectReplicationTab(selected) {
-    for (const button of replicationTabs) {
-      const active = button === selected;
-      button.setAttribute('aria-selected', String(active));
-      button.tabIndex = active ? 0 : -1;
-      $(button.getAttribute('aria-controls')).hidden = !active;
-    }
-    document.querySelector('.skip-link')?.setAttribute('href', '#' + selected.getAttribute('aria-controls'));
-    return selected;
-  }
-  replicationTabs.forEach((button, index) => {
-    button.addEventListener('click', () => selectReplicationTab(button));
-    button.addEventListener('keydown', event => {
-      let next;
-      switch (event.key) {
-        case 'ArrowLeft': next = (index + replicationTabs.length - 1) % replicationTabs.length; break;
-        case 'ArrowRight': next = (index + 1) % replicationTabs.length; break;
-        case 'Home': next = 0; break;
-        case 'End': next = replicationTabs.length - 1; break;
-        default: return;
-      }
-      event.preventDefault();
-      selectReplicationTab(replicationTabs[next]).focus();
-    });
-  });
   function openViewLink(hash) {
     if(hash==='#panel-inequality'){tab('inequality');return $('tab-inequality');}
     if(hash==='#panel-quantiles'){tab('quantiles');return $('tab-quantiles');}
     if(hash==='#cc-quantiles'){tab('other','quantiles');return $('tab-other');}
     if (hash === '#panel-repository' || hash === '#replication-package' || hash === '#replication-changelog') {
       tab('repository');
-      return selectReplicationTab(hash === '#replication-changelog' ? $('tab-replication-changelog') : $('tab-replication-package'));
+      return $('tab-repository');
     }
     return null;
   }

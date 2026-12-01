@@ -159,14 +159,15 @@
 @media(max-width:900px){.paper-composition .adjustment-distribution-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.paper-composition .adjustment-distribution-controls{grid-template-columns:1fr}}
 .secondary-nav .secondary-tab,.secondary-nav .dc-nav-group-label{font-size:14px}
+.replication-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:22px;align-items:start}
 .changelog-list{list-style:none;margin:0;padding:0 28px 8px}
-.changelog-list li{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:6px 20px;padding:16px 0;border-top:1px solid #e2ded7}
-.changelog-list time{color:#646d79;font-size:13px;font-variant-numeric:tabular-nums}
+.changelog-list li{padding:16px 0;border-top:1px solid #e2ded7}
+.changelog-list time{display:block;margin-bottom:4px;color:#646d79;font-size:13px;font-variant-numeric:tabular-nums}
 .changelog-list h3{font:normal 19px/1.3 Georgia,serif;color:#19263b;margin:0 0 4px}
 .changelog-list p{font-size:14px;line-height:1.6;max-width:72ch;margin:0}
 @media(max-width:760px){
+  .replication-grid{grid-template-columns:1fr;gap:16px}
   .changelog-list{padding:0 18px 8px}
-  .changelog-list li{grid-template-columns:1fr}
 }
 .plot-subtitle,.chart-subtitle,.method-heading p,.other-card-heading p,.results-heading p,.adjustments-heading p,.adjustment-figure-results .adjustment-results-header p,.adjustment-distribution-results .adjustment-results-header p{font-size:14px;line-height:1.7}
 
