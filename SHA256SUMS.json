@@ -533,10 +533,10 @@
   "data/tail_curves_SAEZ_ZUCMAN.70d658385212f245.part01.bin": "91ebe28adbb5e2df0d5c8ced28b1b494b9c2695768055f991b0aa2eee6408b53",
   "data/tail_curves_SAEZ_ZUCMAN.70d658385212f245.part02.bin": "ab7cb11fc2e1082a7ba76f233b9841e7ef1d1e9b3f663e1e86a17921a40bca60",
   "data/tail_curves_SAEZ_ZUCMAN.d922db0fa3db641e.part01.bin": "d922db0fa3db641e9202e504e15b4fd89912d65ef97217f48cc937b09744e10c",
-  "data_manifest.json": "576a73cce4cb9df5b87e2c4e4b51d9b865d6ae55bcd96568fd061d5d7aad5a9c",
-  "index.html": "18876e8aafa10f654fa0ab12be5603a7d7762dd65660f3da9c6c09ae2b487afa",
-  "inequality.html": "cd09276a66defec7fb1d227068b539f8353c3ed0da9f84987276971d95bd712b",
-  "inequality_observatory.html": "18876e8aafa10f654fa0ab12be5603a7d7762dd65660f3da9c6c09ae2b487afa",
+  "data_manifest.json": "1a5c47be8c7bf658e1f98b06f642b804c57a5e585bb4a67d0f7c3104284f5264",
+  "index.html": "2d6f9945ba781b4d07b416c31e8cbe294abb2f63df61d9beaf534973eba385df",
+  "inequality.html": "fd0c7f5fb79b140180a065ca338edfb90564e7d6dcd30ccccf45d767fc31710c",
+  "inequality_observatory.html": "2d6f9945ba781b4d07b416c31e8cbe294abb2f63df61d9beaf534973eba385df",
   "src/adjustments.js": "799381d30791fa55afd994a0a9253edfb1ad31995275cea7dfb26878d2aff29d",
   "src/app.js": "a159e1e3c6e50e05c97bcc59dd3398237e6be24c386da4ba061c889eb8253157",
   "src/budget-definitions.js": "2ce0db4a2b15d455b701dc7809055cd805ade647ecfce5bb6ed3ac0aec17fbd1",
@@ -640,5 +640,5 @@
   "data/tail_curves_PSID.ed26c41795bcd003.part03.bin": "af92d5ffab67fcc92da250b664df0c64cd56bb57a6f32e5cd7f0ae79eedb8cf7",
   "data/tail_curves_PSID.ed26c41795bcd003.part04.bin": "a19a31ea4262ffba251763de0230425f0fe5f3b24773512fb14a9b5e92de8ba1",
   "data/tail_curves_PSID.ed26c41795bcd003.part05.bin": "1a5a29a75a0c277797c32812de6b4d5983557866b3710aceb14b63a59ae3e9c7",
-  "src/replication.html": "28a168f8ddaddc3742ed0ce15bb89bf691bfdc3aa0e0d225ecb8fe4710e2b67b"
+  "src/replication.html": "775dbae9233bede4bef6ecf6e16d87fb65e9bb2285bb092bed9fb51393efcbc3"
 }
