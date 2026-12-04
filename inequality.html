@@ -4183,7 +4183,7 @@ function initOtherSurveys(other,context) {
     const headline = $('cc-summary-headline');
     headline.hidden = true;
     const measures = [
-      ['consump_def1', 'c', measureLabel(summary.measure)?.toLowerCase() || 'consumption'],
+      ['consump_def1', 'c', summary.measure === 'auto' ? 'consumption' : measureLabel(summary.measure).toLowerCase()],
       ['total_capital_income', 'ra', 'capital income'],
     ].filter(([variable]) => summary.variables.has(variable));
     if (!displayed.length || !isTailIndicator(summary.indicator) || !measures.length) return;
