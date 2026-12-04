@@ -70,6 +70,7 @@ function initOtherSurveys(other,context) {
     '<div class="control"><label for="cc-measure">Variable for consumption</label><select id="cc-measure"></select></div></div>',
     '<div class="other-table-meta"><span id="cc-summary-indicator"></span><span id="cc-summary-count"></span></div>',
     '<div class="plot-series-controls"><span class="control-label series-label">Variables:</span><fieldset id="cc-variable-legend" class="series-bar" aria-label="Variables to display"></fieldset></div>',
+    '<p class="quantile-comparison-finding" id="cc-summary-headline" hidden></p>',
     '<div id="cc-survey-legend" class="cc-survey-legend" role="group" aria-label="Survey symbols"></div>',
     '<div class="cc-country-actions" id="cc-country-actions" hidden><div class="cc-hidden-countries" id="cc-hidden-countries" hidden></div></div>',
     '<div class="cc-comparison-chart" id="cc-chart-grid"></div>',
@@ -151,7 +152,7 @@ function initOtherSurveys(other,context) {
   const selectedHBSOnly=rows=>rows.length>0&&rows.every(row=>row.survey==='HBS');
   const lowerReliability=value=>value==='low_support';
   const reliabilityText=value=>lowerReliability(value)?'Low statistical reliability under Eurostat HBS guidance':'';
-  function summaryRows(includeHidden=false){return summaryData.filter(r=>{
+  function summaryRows(includeHidden=false, estimates=summaryData){return estimates.filter(r=>{
     const stage=r.specification||r.variant;
     return (includeHidden||!hiddenSummaryCountries.has(r.country))&&
       (summary.dataset==='all'||r.survey===summary.dataset)&&(summary.country==='all'||r.country===summary.country)&&r.period_type===summary.period&&
@@ -184,9 +185,9 @@ function initOtherSurveys(other,context) {
     thresholdSelect.value=summary.threshold;
     $('cc-method').value=tailIndicator?summary.method:'MLE';
   }
-  function summaryInternationalRows() {
-    if(summary.indicator==='pareto'&&summary.threshold==='ks')return international;
-    const tailIndicator=isTailIndicator(summary.indicator),field=indicatorField(summary.indicator);
+  function summaryInternationalRows(indicator) {
+    if(indicator==='pareto'&&summary.threshold==='ks')return international;
+    const tailIndicator=isTailIndicator(indicator),field=indicatorField(indicator);
     const records=resultData({survey:summary.dataset,country:summary.country,variable:'all',
       adjustment:summary.specification,period:summary.period,method:tailIndicator?summary.method:'MLE',
       threshold:tailIndicator?summary.threshold:'ks',q:summary.q,coverageField:field});
@@ -205,6 +206,71 @@ function initOtherSurveys(other,context) {
       group[variable+'_reliability']=tailIndicator?record.reliability:null;
     }
     return [...groups.values()];
+  }
+  function summaryEstimates(indicator, includeUS) {
+    const internationalEstimates = summaryInternationalRows(indicator);
+    const internationalRows = summary.measure === 'auto' ? internationalEstimates : internationalEstimates.map(row => {
+      if (summary.dataset === 'HBS' && row.survey === 'HBS') {
+        const measure = hbsAlternative.key;
+        return {...row, consump_def1:row[measure], consump_def1_n_waves:row[measure+'_n_waves'],
+          consump_def1_waves:row[measure+'_waves'], consump_def1_reliability:row[measure+'_reliability'],
+          consumption_measure:measure};
+      }
+      return {...row, consump_def1:null, n_waves_c:0};
+    });
+    const usRows = includeUS ? context.getUSSummary?.(summary.measure, {...summary, indicator}) || [] : [];
+    return [...internationalRows, ...usRows];
+  }
+  function countryMeans(rows, variable) {
+    const byCountry = new Map();
+    for (const row of rows) {
+      if (!finite(row[variable])) continue;
+      if (!byCountry.has(row.country)) byCountry.set(row.country, []);
+      byCountry.get(row.country).push(row[variable]);
+    }
+    return [...byCountry.values()].map(average);
+  }
+  function renderSummaryHeadline(displayed, includeUS, thresholdLabel) {
+    const headline = $('cc-summary-headline');
+    headline.hidden = true;
+    const measures = [
+      ['consump_def1', 'c', measureLabel(summary.measure)?.toLowerCase() || 'consumption'],
+      ['total_capital_income', 'ra', 'capital income'],
+    ].filter(([variable]) => summary.variables.has(variable));
+    if (!displayed.length || !isTailIndicator(summary.indicator) || !measures.length) return;
+
+    // Reuse the wealth-relative view so each ratio uses paired survey waves.
+    const rows = summary.indicator === 'ratio' ? displayed : summaryRows(false, summaryEstimates('ratio', includeUS));
+    const ratios = measures.map(([variable, subscript, label]) => ({
+      variable, subscript, label, value: average(countryMeans(rows, variable)),
+    })).filter(({value}) => finite(value));
+    if (!ratios.length) return;
+
+    function zeta(variable, subscript) {
+      const symbol = document.createElement('var');
+      const sub = document.createElement('sub');
+      sub.textContent = subscript;
+      symbol.append('ζ', sub);
+      symbol.style.color = variableColors[variable];
+      return symbol;
+    }
+    const title = document.createElement('strong');
+    title.textContent = 'Headline result:';
+    const cutoff = summary.threshold === 'ks' ? 'the KS-selected thresholds' : thresholdLabel;
+    headline.replaceChildren(title, ' At ' + cutoff + ', the country-average ' +
+      (ratios.length === 1 ? 'ratio to wealth is ' : 'ratios to wealth are '));
+    ratios.forEach(({variable, subscript, label, value}, index) => {
+      if (index) headline.append(' and ');
+      const expression = document.createElement('span');
+      expression.className = 'quantile-finding-expression';
+      const estimate = document.createElement('strong');
+      estimate.textContent = number(value, 2);
+      estimate.style.color = variableColors[variable];
+      expression.append(zeta(variable, subscript), '/', zeta('networth_val', 'a'), ' = ', estimate);
+      headline.append(expression, ' for ' + label);
+    });
+    headline.append('.');
+    headline.hidden = false;
   }
   function prepareSummaryUS() {
     if(summaryUSReady||summaryUSFailed||!context.prepareUSSummaryThresholds)return;
@@ -330,13 +396,8 @@ function initOtherSurveys(other,context) {
     const tailIndicator=isTailIndicator(summary.indicator);
     const needsUSCurves=hasUS&&tailIndicator&&summary.threshold!=='ks';
     const pendingUS=needsUSCurves&&!!prepareSummaryUS();
-    const usRows=hasUS&&!pendingUS&&!(needsUSCurves&&summaryUSFailed)?context.getUSSummary?.(summary.measure,summary)||[]:[];
-    const intlEstimates=summaryInternationalRows();
-    const internationalRows=summary.measure==='auto'?intlEstimates:intlEstimates.map(row=>{
-      if(hbsSelected&&row.survey==='HBS')return {...row,consump_def1:row[hbsAlternative.key],consump_def1_n_waves:row[hbsAlternative.key+'_n_waves'],consump_def1_waves:row[hbsAlternative.key+'_waves'],consump_def1_reliability:row[hbsAlternative.key+'_reliability'],consumption_measure:hbsAlternative.key};
-      return {...row,consump_def1:null,n_waves_c:0};
-    });
-    summaryData=[...internationalRows,...usRows];
+    const includeUS = hasUS && !pendingUS && !(needsUSCurves && summaryUSFailed);
+    summaryData = summaryEstimates(summary.indicator, includeUS);
     const hbsMeasures=[['auto','Consumption including in-kind benefits'],...(hasHBSAlternative?[[hbsAlternative.key,hbsAlternative.label]]:[])];
     summary.measure=options('cc-measure',hbsSelected?hbsMeasures:summaryMeasures,summary.measure);
     $('cc-measure').disabled=(!hasUS&&!hasHBSAlternative)||!summary.variables.has('consump_def1')||summary.dataset==='NIELSEN';
@@ -357,6 +418,7 @@ function initOtherSurveys(other,context) {
     const unit='country–survey'+(byWave?'–wave estimates':' averages');
     const indicatorLabel=indicatorChoices.find(([key])=>key===summary.indicator)[1];
     const thresholdLabel=summary.threshold==='ks'?'KS selected':summary.threshold==='custom'?'P'+Math.round(100*summary.q):summary.threshold.toUpperCase();
+    renderSummaryHeadline(displayed, includeUS, thresholdLabel);
     $('cc-summary-indicator').textContent=[indicatorLabel,...(tailIndicator?[summary.method,thresholdLabel]:[])].join(' · ');
     if(tailIndicator&&summary.threshold==='ks')context.appendParetoEstimationLink?.($('cc-summary-indicator'));
     const share=summary.indicator.startsWith('share_');
@@ -422,8 +484,7 @@ function initOtherSurveys(other,context) {
         const strokeOnly=strokeOnlyMarkers.has(style.point);
         datasets.push({label:title+' · '+survey,pointStyle:style.point,borderColor:color,backgroundColor:color,pointBorderColor:strokeOnly?color:'#fffefa',pointBorderWidth:strokeOnly?1.8:.7,pointRadius:context=>context.raw?.radius??5,pointHoverRadius:context=>(context.raw?.radius??5)+2,clip:{left:10,right:0,top:0,bottom:0},data:points});
       });
-      const byCountry=new Map();displayed.filter(r=>finite(r[variable])).forEach(r=>{if(!byCountry.has(r.country))byCountry.set(r.country,[]);byCountry.get(r.country).push(r[variable]);});
-      const values=[...byCountry.values()].map(average).sort((a,b)=>a-b);if(!values.length)return;
+      const values=countryMeans(displayed,variable).sort((a,b)=>a-b);if(!values.length)return;
       const mid=Math.floor(values.length/2),references={mean:average(values),median:values.length%2?values[mid]:(values[mid-1]+values[mid])/2};
       ['mean','median'].forEach(kind=>{
         const value=references[kind];datasets.push({type:'line',label:title+' '+kind+' '+formatEstimate(value),data:[{x:value,y:0},{x:value,y:0}],borderColor:color+'b3',borderDash:kind==='mean'?[8,5]:[3,4],borderWidth:1.4,pointRadius:0,order:2,isReference:true});
@@ -543,7 +604,7 @@ function initOtherSurveys(other,context) {
       +(summary.measure==='auto'&&surveys.includes('SCF')?' SCF contributes total expenditure including imputed rent in 2025.':'')
       +(summary.measure!== 'auto'&&!hbsSelected?' The selected consumption measure is shown for U.S. datasets.':'')
       +(surveys.includes('HBS')?' HBS total income is net monetary household income.':'')
-      +(summary.indicator==='ratio'?' Wealth-relative estimates use waves with both coefficients.':'')
+      +(summary.indicator==='ratio'||!$('cc-summary-headline').hidden?' Wealth ratios use survey waves with both coefficients.':'')
       +(needsUSCurves&&summaryUSFailed?' U.S. estimates could not be loaded.':'')
       +(datasets.some(dataset=>dataset.data.some(point=>lowerReliability(point.reliability)))?' Larger symbols mark HBS estimates with low statistical reliability.':'')
       +' See Variable Construction & Sample for survey methods and adjustments.';
